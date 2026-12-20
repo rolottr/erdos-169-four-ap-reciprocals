@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Verified Lean 4 Lower Bound f(4) > 4.441121944348 for Four-Term AP-Free Reciprocal Sums (Erdős Problem #169)"
+type: software
+version: "0.1.0"
+date-released: "2026-12-20"
+license: "Apache-2.0"
+repository-code: "https://github.com/rolottr/erdos-169-four-ap-reciprocals"
+authors:
+  - given-names: "Nicolas Fernando"
+    family-names: "Martini"
+    email: "nmartini.dev@gmail.com"
+    alias: "rolottr"
+abstract: >-
+  Lean 4 kernel-verified strict lower bound f(4) > 4441121944348 / 1000000000000
+  (= 4.441121944348) for Erdős Problem #169, constructed by applying 960 additions
+  and 1,231 deletions to Walker's 96-digit base-55 Kempner set (21^96 - 271 elements),
+  refining the finite edit set of toomasb/erdos-169-records. Verified in Lean v4.34.1
+  against verbatim Erdos169 definitions from google-deepmind/formal-conjectures
+  (commit ecc6eb8fff91580c0a16ad135adae1d1323b2c35) using standard axioms only,
+  together with an independent arbitrary-precision Python verifier certifying the
+  lower endpoint 4.44112194434881149.... The general asymptotic Erdős Problem #169
+  remains open.
+keywords:
+  - Erdős problems
+  - Erdős #169
+  - Lean 4
+  - arithmetic progressions
+  - Kempner sets
+  - reciprocal sums

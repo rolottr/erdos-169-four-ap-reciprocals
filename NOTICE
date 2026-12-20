@@ -1,0 +1,30 @@
+Erdős Problem #169 — Verified Lean 4 Lower Bound f(4) > 4.441121944348
+Copyright 2026 Nicolas Fernando Martini
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes definitions and an elementary lemma copied verbatim from
+google-deepmind/formal-conjectures
+(https://github.com/google-deepmind/formal-conjectures),
+Copyright 2025, 2026 The Formal Conjectures Authors, licensed under the
+Apache License, Version 2.0.
+
+Specifically, project/Record/Definitions.lean extracts the following six
+declarations from commit ecc6eb8fff91580c0a16ad135adae1d1323b2c35:
+
+  - Set.IsAPOfLengthWith, Set.IsAPOfLength, Set.IsAPOfLengthFree
+    from FormalConjecturesForMathlib/Combinatorics/AP/Basic.lean
+    (upstream SHA-256: def47ca6e921c684f5b90fab64aee3eda43b04b0b82bc5ae510207ebb1262a94)
+  - Erdos169.reciprocalSum, Erdos169.f, Erdos169.reciprocalSum_le_f
+    from FormalConjectures/ErdosProblems/169.lean
+    (upstream SHA-256: 8767da5a3a8be6b7c1099d5f11cab67e93fe4e82f4a50053f0df72edda11493b)
+
+Prior mathematical work and benchmark provenance:
+
+  - Base-55 digit alphabet D (21 digits, 4-AP-free mod 55): A. Walker,
+    "Integer Sets of Large Harmonic Sum Which Avoid Long Arithmetic Progressions"
+    (arXiv:2203.06045v2, 2025; building on A. Walker & A. Walker, arXiv:1809.02430).
+  - Initial finite edit set and prior public f(4) >= 4.441075091460076244364487357080
+    record: toomasb/erdos-169-records (commit 9d393393c4, December 2026).
+  - Simultaneous multi-cone self-similar surgery benchmark f(4) >= 4.441002127480:
+    Shlok Bendkule (aiXiv / l4rp7/formal-conjectures-proofs, December 2026).

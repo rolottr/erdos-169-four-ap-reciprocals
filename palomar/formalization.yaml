@@ -1,0 +1,146 @@
+# Metadata draft for formal-proof registries such as Palomar.
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Prepared for human review; do not submit automatically.
+version: "v0.4"
+
+project:
+  name: "Verified Lean 4 Lower Bound f(4) > 4.441121944348 for Four-Term AP-Free Reciprocal Sums (Erdős Problem #169)"
+  description: >-
+    Lean 4 formalization certifying the strict lower bound
+    ENNReal.ofReal ((4441121944348 : ℝ) / 1000000000000) < Erdos169.f 4
+    (f(4) > 4.441121944348) for the fixed k = 4 case of Erdős Problem #169, using
+    the verbatim Set.IsAPOfLengthWith, Set.IsAPOfLength, Set.IsAPOfLengthFree,
+    Erdos169.reciprocalSum, Erdos169.f, and Erdos169.reciprocalSum_le_f declarations
+    from google-deepmind/formal-conjectures commit ecc6eb8fff91580c0a16ad135adae1d1323b2c35.
+    Constructed by applying 960 additions (greedyA.txt) and 1,231 deletions (greedyB.txt)
+    to Walker's 96-digit base-55 Kempner set K(96) (giving 21^96 - 271 positive integers,
+    refining the finite edit set of toomasb/erdos-169-records). Accompanied by an
+    independent exact Python verifier certifying the tighter lower endpoint
+    4.44112194434881149.... The general open asymptotic conjecture Erdos169.erdos_169
+    (k -> infinity) does not enter the proof and remains open.
+  authors:
+    - "Nicolas Fernando Martini"
+  responsible_maintainers:
+    - "Nicolas Fernando Martini"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B25", "11B30", "11Y60"]
+
+sources:
+  - title: "Erdős Problem #169"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/169"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/169.lean and Combinatorics/AP/Basic.lean"
+    contributors:
+      - name: "The Formal Conjectures Authors"
+        role: "formal-statement-author"
+    type: "other"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/ecc6eb8fff91580c0a16ad135adae1d1323b2c35/FormalConjectures/ErdosProblems/169.lean"
+    relationship: "other"
+    license: "Apache-2.0"
+    note: >-
+      Source of the six verbatim declarations copied into project/Record/Definitions.lean,
+      pinned at commit ecc6eb8fff91580c0a16ad135adae1d1323b2c35.
+  - title: "Integer Sets of Large Harmonic Sum Which Avoid Long Arithmetic Progressions"
+    contributors:
+      - name: "A. Walker"
+        role: "author"
+    type: "preprint"
+    location: "https://arxiv.org/abs/2203.06045"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Origin of the 21-digit base-55 alphabet D and base Kempner construction K(D, 55) + 1."
+  - title: "toomasb/erdos-169-records"
+    contributors:
+      - name: "toomasb"
+        role: "author"
+    type: "other"
+    location: "https://github.com/toomasb/erdos-169-records/tree/9d393393c4"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Prior public record f(4) >= 4.441075091460076244364487357080 (December 2026) and
+      source of the initial finite edit set further refined here.
+  - title: "New Lower Bounds for Erdős Problem #169: Simultaneous Multi-Cone Self-Similar Surgery"
+    contributors:
+      - name: "Shlok Bendkule"
+        role: "author"
+    type: "other"
+    location: "https://github.com/l4rp7/formal-conjectures-proofs/blob/21f4f090411adafcbfa1d1150941b2e57b08e22f/erdos-169-f4-surgery/proof_erdos_169.md"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Prior aiXiv benchmark f(4) >= 4.441002127480 (December 2026)."
+
+status:
+  scope: >-
+    Unconditional Lean 4 kernel-verified strict lower bound for fixed k = 4:
+    Record.precise (f(4) > 4441121944348 / 10^12), Record.target (f(4) > 444112194 / 10^8),
+    Record.shorter (f(4) > 444112 / 10^5), Record.no_four, Record.finite_bound, and
+    Record.transfer / Record.strict_lower. Does not prove or address the general
+    asymptotic Erdős Problem #169 (Erdos169.erdos_169), which remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      tool_setup: >-
+        AI-assisted witness refinement, Lean 4 certificate formalization, independent
+        cross-family blind mathematical and Lean statement review; mechanical verification
+        via bash verify.sh (python3 check.py --self-test && python3 check.py, static source
+        scan, lake build, leanchecker kernel replay on all 13 modules, and out-of-band
+        axiom audit via scripts/GateAudit.lean on all 11 theorems).
+  notes: >-
+    Reviewed and authorized for publication by Nicolas Fernando Martini.
+
+fidelity:
+  divergences: >-
+    Certifies a strict lower bound for fixed k = 4 (Record.precise, Record.strict_lower)
+    against verbatim Erdos169 definitions copied into project/Record/Definitions.lean from
+    google-deepmind/formal-conjectures commit ecc6eb8fff91580c0a16ad135adae1d1323b2c35;
+    there is no corresponding fixed-k = 4 theorem in upstream formal-conjectures, and the
+    open asymptotic Erdos169.erdos_169 remains open.
+
+review:
+  status: "reviewed"
+  reviewers:
+    - "Independent read-only blind referee audit (mathematical soundness, Lean statement fidelity, static code & witness check)"
+    - "Nicolas Fernando Martini"
+  notes: >-
+    Blind referee passed Stage 1 mathematical soundness, Lean 4 statement fidelity, and
+    Stage 2 witness/checker checks with 0 fatal issues; Gap G1 (prior-work attribution and
+    provenance) and Minor M1-M4 (edit counts, carry documentation, B-side negative controls,
+    standalone verification gate) were resolved prior to release.
+
+alignment:
+  namespace: "Record"
+  statements:
+    - source: "Strict lower bound f(4) > 4.441121944348 (4441121944348 / 10^12)"
+      lean: "Record.precise"
+      module: "Record.Main"
+      status: "proved"
+    - source: "Strict lower bound f(4) > 4.44112194 (444112194 / 10^8)"
+      lean: "Record.target"
+      module: "Record.Main"
+      status: "proved"
+    - source: "Strict lower bound f(4) > 4.44112 (444112 / 10^5)"
+      lean: "Record.shorter"
+      module: "Record.Main"
+      status: "proved"
+    - source: "4-AP-freeness of the finite witness set S = ((1 + K(96)) \\ B) u A"
+      lean: "Record.no_four"
+      module: "Record.Main"
+      status: "proved"
+    - source: "Finite reciprocal sum lower bound mass(S) > 4441121944348 / 10^12"
+      lean: "Record.finite_bound"
+      module: "Record.Main"
+      status: "proved"
+    - source: "General transfer from finite 4-AP-free offset set to Erdos169.f 4"
+      lean: "Record.strict_lower"
+      module: "Record.Transfer"
+      status: "proved"
