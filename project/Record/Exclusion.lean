@@ -1,6 +1,10 @@
-import Record.Engine
-import Record.Tests
-import Record.Estimate
+module
+
+public import Record.Engine
+public import Record.Tests
+public import Record.Estimate
+
+@[expose] public section
 
 open Finset
 namespace Record

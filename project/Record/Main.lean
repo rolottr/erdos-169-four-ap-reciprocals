@@ -1,8 +1,11 @@
-import Record.Exclusion
-import Record.Exact
-import Record.Verify
+module
 
-open scoped ENNReal
+public import Record.Exclusion
+public import Record.Exact
+public import Record.Verify
+
+@[expose] public section
+
 namespace Record
 
 def ordered : ℕ → List ℕ → Bool
@@ -38,16 +41,8 @@ theorem finite_bound :
   norm_num at h
   linarith only [h]
 
-theorem precise :
-    ENNReal.ofReal ((4441121944348 : ℝ)/1000000000000) < Erdos169.f 4 :=
-  strict_lower (by norm_num) no_four finite_bound
-
-theorem target :
-    ENNReal.ofReal ((444112194 : ℝ)/100000000) < Erdos169.f 4 :=
-  strict_lower (by norm_num) no_four (lt_trans (by norm_num) finite_bound)
-
-theorem shorter :
-    ENNReal.ofReal ((444112 : ℝ)/100000) < Erdos169.f 4 :=
-  strict_lower (by norm_num) no_four (lt_trans (by norm_num) finite_bound)
+/-! `Record.precise` (the strict lower bound `f(4) > 4441121944348 / 10^12`) and its corollaries
+`Record.target` and `Record.shorter` are proved in `Solution.lean` from `no_four` and
+`finite_bound` through `Record.transfer`. -/
 
 end Record

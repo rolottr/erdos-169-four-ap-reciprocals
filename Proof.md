@@ -67,3 +67,7 @@ The independent Python checker (`check.py`) uses a different estimate. It sums t
 ## Transfer
 
 A finite set of offsets gives a set of positive integers by $x \mapsto x + 1$. The cardinality condition in `Set.IsAPOfLengthWith` excludes zero difference for length four. The four indices $0$ through $3$ produce the four terms used by `NoFour`. The injection into the subtype sum and `Erdos169.reciprocalSum_le_f` then give the upper inequality in the statement. The definitions and the elementary supremum lemma come verbatim from the pinned `google-deepmind/formal-conjectures` commit `ecc6eb8fff91580c0a16ad135adae1d1323b2c35`. The open asymptotic theorem `Erdos169.erdos_169` does not enter the proof.
+
+## Formal layout
+
+`Challenge.lean` states `Record.precise` and `Record.strict_lower` against the definitions copied verbatim from the pinned formal-conjectures commit. `Solution.lean` proves them: `Record.strict_lower` from `Record.transfer`, and `Record.precise` from `Record.strict_lower`, `Record.no_four` (the progression certificate) and `Record.finite_bound` (the reciprocal certificate), together with the corollaries `Record.target` and `Record.shorter`. The thirteen `Record/` modules hold the certificates. `bash verify.sh` replays every module with `leanchecker`, audits the axioms of the eleven primary theorems out of band, and runs `lake comparator` on the Challenge/Solution pair.

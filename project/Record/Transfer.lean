@@ -1,4 +1,8 @@
-import Record.Definitions
+module
+
+public import Record.Definitions
+
+@[expose] public section
 
 open scoped ENNReal
 open Erdos169 Finset
@@ -58,9 +62,8 @@ theorem transfer (s : Finset ℕ) (free : NoFour s) :
   rw [ENNReal.ofReal_inv_of_pos (by positivity), ENNReal.ofReal_add (by positivity) (by positivity)]
   simp [g]
 
-theorem strict_lower {s : Finset ℕ} {b : ℝ} (hb : 0 ≤ b)
-    (free : NoFour s) (lower : b < mass s) :
-    ENNReal.ofReal b < f 4 :=
-  lt_of_lt_of_le ((ENNReal.ofReal_lt_ofReal_iff_of_nonneg hb).mpr lower) (transfer s free)
+/-! `Record.strict_lower`, the strict lower bound this repository proves from `transfer`,
+and its corollaries `Record.precise`, `Record.target` and `Record.shorter` are stated in
+`Challenge.lean` and proved in `Solution.lean`. -/
 
 end Record

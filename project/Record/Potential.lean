@@ -1,5 +1,9 @@
-import Record.Digits
-import Mathlib.Tactic.LinearCombination
+module
+
+public import Record.Digits
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 open Finset
 namespace Record

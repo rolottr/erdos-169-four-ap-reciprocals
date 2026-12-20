@@ -1,0 +1,191 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem #169: a Lean 4 verified lower bound f(4) > 4.441121944348 for the length-four extremal reciprocal sum"
+  description: >-
+    Erdős Problem #169 asks for the size of f(k), the supremum of the reciprocal sums of the
+    sets of positive integers that contain no arithmetic progression of length k, and in
+    particular whether f(k) / log W(k) tends to infinity. The general statement is open and is
+    not addressed. This entry proves in Lean 4 a strict lower bound for the fixed value k = 4:
+    f(4) > 4441121944348 / 10^12 = 4.441121944348. The statement uses the definitions of
+    google-deepmind/formal-conjectures (Erdos169.f and the arithmetic-progression
+    predicates), restated word for word in a Mathlib-only Challenge. The witness is an
+    explicit finite edit of a base-55 Kempner set (960 additions and 1,231 deletions, giving
+    21^96 - 271 positive integers). Its freedom from four-term progressions is checked by a
+    packed-bit certificate that the kernel evaluates, and its reciprocal sum is bounded below
+    by a polynomial potential argument in exact integer arithmetic.
+  authors:
+    - "Nicolas Fernando Martini"
+  responsible_maintainers:
+    - "Nicolas Fernando Martini"
+  contact: "Nicolas Fernando Martini <nmartini.dev@gmail.com>"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B25", "11B30", "11Y60"]
+
+sources:
+  - title: "Erdős Problem #169: the strict lower bound f(4) > 4.441121944348, proof formalized in this repository"
+    type: "original-proof"
+    relationship: "other"
+    location: "Proof.md; project/Solution.lean; project/Record/"
+    note: >-
+      The informal proof of the compared statements is in Proof.md; the Lean 4 development is
+      in this repository. The construction refines the finite edit set of
+      toomasb/erdos-169-records and is built on the base-55 Kempner set of A. Walker; those
+      sources are listed below with relationship background. The earlier lower bounds for f(4)
+      quoted below are cited from their sources and none of them is re-proved here. This is
+      not the result of a full literature search (no arXiv or MathSciNet sweep was made), so
+      novelty beyond these sources is not established.
+  - title: "Erdős Problem #169"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/169"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Statement of the problem."
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/169.lean and FormalConjecturesForMathlib/Combinatorics/AP/Basic.lean"
+    contributors:
+      - name: "The Formal Conjectures Authors"
+        role: "formal-statement-author"
+    type: "other"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/ecc6eb8fff91580c0a16ad135adae1d1323b2c35/FormalConjectures/ErdosProblems/169.lean"
+    relationship: "other"
+    license: "Apache-2.0"
+    note: >-
+      Source of the six declarations copied word for word into project/Challenge.lean and
+      project/Record/Definitions.lean (Set.IsAPOfLengthWith, Set.IsAPOfLength,
+      Set.IsAPOfLengthFree, Erdos169.reciprocalSum, Erdos169.f and
+      Erdos169.reciprocalSum_le_f), pinned at commit
+      ecc6eb8fff91580c0a16ad135adae1d1323b2c35. The copy was checked by a textual comparison,
+      not by a Lean proof. The compared theorems are not upstream statements at that commit:
+      upstream has no lower bound for f(4).
+  - title: "Integer Sets of Large Harmonic Sum Which Avoid Long Arithmetic Progressions"
+    authors:
+      - "A. Walker"
+    type: "preprint"
+    location: "https://arxiv.org/abs/2203.06045"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Origin of the 21-digit base-55 alphabet D and of the base Kempner construction
+      1 + K(D, 55) that the witness edits (building on A. Walker and A. Walker,
+      arXiv:1809.02430). The Lean proof does not depend on this source's results.
+  - title: "toomasb/erdos-169-records"
+    authors:
+      - "toomasb"
+    type: "other"
+    location: "https://github.com/toomasb/erdos-169-records/tree/9d393393c4"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Prior public record f(4) >= 4.441075091460076244364487357080 (December 2026) and source
+      of the initial finite edit set that the witness of this entry refines. The Lean proof
+      verifies the final edit lists on its own and does not depend on this source's result. We
+      did not check its computation.
+  - title: "New Lower Bounds for Erdős Problem #169: Simultaneous Multi-Cone Self-Similar Surgery"
+    authors:
+      - "Shlok Bendkule"
+    type: "other"
+    location: "https://github.com/l4rp7/formal-conjectures-proofs/blob/21f4f090411adafcbfa1d1150941b2e57b08e22f/erdos-169-f4-surgery/proof_erdos_169.md"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Prior informal benchmark f(4) >= 4.441002127480 (December 2026). Not used by the proof; we did not check it."
+
+status:
+  scope: >-
+    Two compared theorems for fixed k = 4: Record.precise, the strict lower bound
+    f(4) > 4441121944348 / 10^12, and Record.strict_lower, the general transfer of a lower
+    bound on the reciprocal mass of a finite 4-AP-free set to f(4). Zero sorry in the Solution
+    and in every module it imports, zero native_decide, standard axioms only. Solution.lean
+    also proves the weaker corollaries Record.target (f(4) > 444112194 / 10^8) and
+    Record.shorter (f(4) > 444112 / 10^5). The repository contains further verified results
+    that are not part of the Comparator configuration: the 4-AP-freeness of the witness
+    (Record.no_four), its reciprocal mass bound (Record.finite_bound) and the supporting
+    lemmas in project/Record/. The general asymptotic statement Erdos169.erdos_169 is not
+    proved and remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Multi-agent research and Lean 4 formalization workflow set up and supervised by the author"
+      tool_setup: >-
+        AI agents produced the mathematical arguments, the Lean 4 proofs and certificates, the
+        Python verifier (check.py) and the generator of the Lean certificate tables (make.py),
+        with lake builds, leanchecker kernel replay, an out-of-band axiom audit
+        (scripts/GateAudit.lean) and exact Python checks. The port to Lean v4.37.0, the module
+        headers, the Challenge/Solution pair and this file (version 0.1.1) were also prepared
+        with AI assistance.
+      prompting_notes: >-
+        The work was done in an Erdős-problem campaign by several agents with a coordinating
+        agent. The author set up and supervised the campaign, decided on publication and
+        reviewed the public repository. The Lean proofs, the Python checkers and Proof.md were
+        written by the agents.
+  notes: >-
+    All proof obligations of Solution.lean and project/Record/ are checked by Lean's kernel.
+    make.py is untrusted: it emits three Lean modules from the edit lists greedyA.txt and
+    greedyB.txt, and the kernel verifies every certificate without trusting the generator.
+    check.py is an independent exact Python verifier of the witness and is not part of the
+    Lean proof.
+
+fidelity:
+  divergences: >-
+    The six upstream declarations (Set.IsAPOfLengthWith, Set.IsAPOfLength,
+    Set.IsAPOfLengthFree, Erdos169.reciprocalSum, Erdos169.f and
+    Erdos169.reciprocalSum_le_f) are restated from formal-conjectures rather than imported;
+    the text is identical, checked by textual comparison. There is no upstream theorem to
+    diverge from: Record.precise and Record.strict_lower are new statements about Erdos169.f
+    at k = 4, and the open asymptotic theorem Erdos169.erdos_169 is untouched. The Lean bound
+    4441121944348 / 10^12 is weaker than the value 4.44112194434881149... certified by the
+    independent Python interval computation.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Independent read-only blind referee, an AI agent of another model family (mathematical soundness, Lean statement fidelity, static code and witness checks)"
+    - "Nicolas Fernando Martini"
+  notes: >-
+    Before the first release the blind referee audited Proof.md, all Lean modules, check.py,
+    make.py and the witness data with 0 fatal objections; its findings on prior-work
+    attribution and on the documentation were resolved before publication. The author reviewed
+    and published. The 0.1.1 packaging moves four proofs unchanged into Solution.lean and
+    changes no mathematics; it was checked by the kernel build, the leanchecker replay and the
+    axiom audit. No human expert other than the author has reviewed the Lean source.
+
+alignment:
+  namespace: "Record"
+  statements:
+    - source: "Strict lower bound f(4) > 4441121944348 / 10^12 (Proof.md, Statement and scope)"
+      lean: "Record.precise"
+      module: "Solution"
+      status: "proved"
+      note: "Applies Record.strict_lower to the explicit witness through Record.no_four and Record.finite_bound."
+    - source: "Transfer from a finite 4-AP-free set to f(4) (Proof.md, Transfer)"
+      lean: "Record.strict_lower"
+      module: "Solution"
+      status: "proved"
+      note: "Rests on Record.transfer and Erdos169.reciprocalSum_le_f."
+    - source: "Weaker bound f(4) > 444112194 / 10^8"
+      lean: "Record.target"
+      module: "Solution"
+      status: "proved"
+    - source: "Weaker bound f(4) > 444112 / 10^5"
+      lean: "Record.shorter"
+      module: "Solution"
+      status: "proved"
+    - source: "4-AP-freeness of the witness S = ((1 + K(96)) \\ B) ∪ A (Proof.md, Progression certificate)"
+      lean: "Record.no_four"
+      module: "Record.Main"
+      status: "proved"
+    - source: "Reciprocal mass of the witness above 4441121944348 / 10^12 (Proof.md, Reciprocal certificate)"
+      lean: "Record.finite_bound"
+      module: "Record.Main"
+      status: "proved"
+
+acknowledgements: >-
+  Mathlib community, Lean FRO, the Formal Conjectures authors, Thomas F. Bloom
+  (erdosproblems.com), and the authors of the prior work cited above.

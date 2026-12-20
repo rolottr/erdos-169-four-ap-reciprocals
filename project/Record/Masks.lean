@@ -1,5 +1,9 @@
-import Record.Engine
-import Record.Digits
+module
+
+public import Record.Engine
+public import Record.Digits
+
+@[expose] public section
 
 namespace Record
 

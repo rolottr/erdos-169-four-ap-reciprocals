@@ -1,0 +1,21 @@
+name: Palomar Mechanical Preflight
+
+# Predictive mechanical preflight against Palomar's reusable workflow. It has no Palomar
+# state or credentials and is not a registry submission. Both the `uses` reference and
+# `pipeline_commit` must name the same full PalomarSubmission commit.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@c18d9ea8e9c24a9e334bc0e6c0900b241162ea92
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: c18d9ea8e9c24a9e334bc0e6c0900b241162ea92
+      request_id: pal169pref01
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"project","comparator_config_path":"project/comparator.json","formalization_metadata_path":"project/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'

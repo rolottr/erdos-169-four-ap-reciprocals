@@ -1,8 +1,12 @@
-import Record.Engine
-import Record.Transfer
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Finset.Union
-import Mathlib.Tactic.GCongr
+module
+
+public import Record.Engine
+public import Record.Transfer
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Data.Finset.Union
+public import Mathlib.Tactic.GCongr
+
+@[expose] public section
 
 open Finset
 namespace Record

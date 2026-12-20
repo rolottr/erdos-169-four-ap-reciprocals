@@ -1,5 +1,9 @@
-import Record.Engine
-import Record.Masks
+module
+
+public import Record.Engine
+public import Record.Masks
+
+@[expose] public section
 
 namespace Record
 

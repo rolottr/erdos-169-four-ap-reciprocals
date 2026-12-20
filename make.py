@@ -41,7 +41,7 @@ sep=',\n  '
 groups=[f'batch{j//n}' for j in range(0,len(a),n)]
 with open(out/'Data.lean','w') as f:
     def emit(s):print(s,file=f)
-    emit('import Record.Engine\n\nnamespace Record\n')
+    emit('module\n\npublic import Record.Engine\n\n@[expose] public section\n\nnamespace Record\n')
     emit('set_option maxRecDepth 8192\nset_option maxHeartbeats 4000000')
     emit('def table : Bank := '+bank(sorted(cols)))
     for k,g in enumerate(groups):
@@ -52,7 +52,7 @@ with open(out/'Data.lean','w') as f:
     emit('end Record')
 with open(out/'Verify.lean','w') as f:
     def emit(s):print(s,file=f)
-    emit('import Record.Data\n\nnamespace Record\nset_option maxRecDepth 16384\nset_option maxHeartbeats 100000000')
+    emit('module\n\npublic import Record.Data\n\n@[expose] public section\n\nnamespace Record\nset_option maxRecDepth 16384\nset_option maxHeartbeats 100000000')
     for g in groups:
         emit(f'theorem ok_{g} : {g}.all accepted = true := by decide +kernel')
     emit('theorem all_checked : checked table items = true := by')
@@ -68,7 +68,7 @@ print('low counts max',max(counts),'parts',parts,'net scaled',bound)
 if (bound-4441121944348*10**8)*55**96<=S*21**97*3:raise ValueError('margin')
 with open(out/'Exact.lean','w') as f:
     def emit(s):print(s,file=f)
-    emit('import Record.Estimate\nimport Record.Data\n\nnamespace Record\nset_option maxRecDepth 16384\nset_option maxHeartbeats 50000000')
+    emit('module\n\npublic import Record.Estimate\npublic import Record.Data\n\n@[expose] public section\n\nnamespace Record\nset_option maxRecDepth 16384\nset_option maxHeartbeats 50000000')
     expres=['evalW 2 fw','evalW 3 fg','evalW 2 (fun x => fg x+3)','total fw (extra items)','total (fun x => fw x+1) table.deletions']
     for k,(expr,val) in enumerate(zip(expres,parts)):
         emit(f'theorem part{k} : {expr} = {val} := by decide +kernel')

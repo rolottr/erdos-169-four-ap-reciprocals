@@ -1,4 +1,8 @@
-import Record.Potential
+module
+
+public import Record.Potential
+
+@[expose] public section
 
 namespace Record
 open Finset

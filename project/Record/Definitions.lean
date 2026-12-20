@@ -1,3 +1,5 @@
+module
+
 /-
 Copyright 2025, 2026 The Formal Conjectures Authors.
 Licensed under the Apache License, Version 2.0
@@ -5,14 +7,17 @@ https://www.apache.org/licenses/LICENSE-2.0
 Definitions extracted from AP/Basic and ErdosProblems/169 at
 ecc6eb8fff91580c0a16ad135adae1d1323b2c35.
 -/
-import Mathlib.Data.ENat.Lattice
-import Mathlib.Data.Set.Card
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
+
+public import Mathlib.Data.ENat.Lattice
+public import Mathlib.Data.Set.Card
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 variable {α : Type*} [AddCommMonoid α]
 

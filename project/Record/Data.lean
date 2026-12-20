@@ -1,4 +1,8 @@
-import Record.Engine
+module
+
+public import Record.Engine
+
+@[expose] public section
 
 namespace Record
 

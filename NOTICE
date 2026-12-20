@@ -9,8 +9,9 @@ google-deepmind/formal-conjectures
 Copyright 2025, 2026 The Formal Conjectures Authors, licensed under the
 Apache License, Version 2.0.
 
-Specifically, project/Record/Definitions.lean extracts the following six
-declarations from commit ecc6eb8fff91580c0a16ad135adae1d1323b2c35:
+Specifically, project/Challenge.lean and project/Record/Definitions.lean copy the
+following six declarations verbatim from commit
+ecc6eb8fff91580c0a16ad135adae1d1323b2c35:
 
   - Set.IsAPOfLengthWith, Set.IsAPOfLength, Set.IsAPOfLengthFree
     from FormalConjecturesForMathlib/Combinatorics/AP/Basic.lean

@@ -1,3 +1,5 @@
+module
+
 /-
 Out-of-band Lean 4 axiom and declaration audit. Run by verify.sh as
 
@@ -21,6 +23,10 @@ theorem. "Reaches" means the constant occurs in the closure; it does not show th
 Output lines (tab-separated, each starting with the --nonce the gate chose for this run, so that nothing else
 printing to the same stream can pass for the audit): AXIOMS name a,b,c | KIND name kind | UNKNOWN name |
 BRIDGE OK thm target module | BRIDGE FAIL reason | USES thm yes|no. Exit 0 if the audit ran, 1 if something was unknown.
+
+This is a module-system file (it starts with `module`), like every Lean source in the repository.
+Nothing in it needs to be visible to importers, so only `main` is public: the interpreter that
+`lean --run` uses looks the entry point up by its public name.
 -/
 import Lean
 open Lean
@@ -56,7 +62,7 @@ def moduleOf (env : Environment) (n : Name) : Name :=
   | some i => env.header.moduleNames[i.toNat]!
   | none => .anonymous
 
-unsafe def main (args : List String) : IO UInt32 := do
+public unsafe def main (args : List String) : IO UInt32 := do
   let nonce := (argOf args "--nonce").getD ""
   let out (line : String) : IO Unit := IO.println s!"{nonce}\t{line}"
   let sysroot ← findSysroot

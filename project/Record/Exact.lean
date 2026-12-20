@@ -1,5 +1,9 @@
-import Record.Estimate
-import Record.Data
+module
+
+public import Record.Estimate
+public import Record.Data
+
+@[expose] public section
 
 namespace Record
 set_option maxRecDepth 16384

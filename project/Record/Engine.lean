@@ -1,5 +1,9 @@
-import Record.Definitions
-import Mathlib.Data.Finset.Union
+module
+
+public import Record.Definitions
+public import Mathlib.Data.Finset.Union
+
+@[expose] public section
 
 namespace Record
 
